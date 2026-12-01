@@ -12,7 +12,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import slimeknights.mantle.client.screen.book.BookScreen;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.common.ClientEventBase;
-import slimeknights.tconstruct.library.client.book.TinkerBook;
 import slimeknights.tconstruct.library.client.model.UniqueGuiModel;
 import slimeknights.tconstruct.library.utils.DomainDisplayName;
 import slimeknights.tconstruct.shared.client.FluidParticle;
@@ -31,13 +30,7 @@ public class CommonsClientEvents extends ClientEventBase {
 
   @SubscribeEvent
   static void clientSetup(final FMLClientSetupEvent event) {
-    Font unicode = BookScreen.getUniformFont();
-    TinkerBook.MATERIALS_AND_YOU.fontRenderer = unicode;
-    TinkerBook.TINKERS_GADGETRY.fontRenderer = unicode;
-    TinkerBook.PUNY_SMELTING.fontRenderer = unicode;
-    TinkerBook.MIGHTY_SMELTING.fontRenderer = unicode;
-    TinkerBook.FANTASTIC_FOUNDRY.fontRenderer = unicode;
-    TinkerBook.ENCYCLOPEDIA.fontRenderer = unicode;
+
   }
 
   @SubscribeEvent

@@ -126,8 +126,8 @@ public class AdvancementsProvider extends GenericDataProvider {
   /** Generates the advancements */
   protected void generate() {
     // tinkering path
-    Advancement materialsAndYou = builder(TinkerCommons.materialsAndYou, resource("tools/materials_and_you"), resource("textures/gui/advancement_background.png"), FrameType.TASK, builder ->
-      builder.addCriterion("crafted_book", hasItem(TinkerCommons.materialsAndYou)));
+    Advancement materialsAndYou = builder(Items.ACACIA_DOOR, resource("tools/materials_and_you"), resource("textures/gui/advancement_background.png"), FrameType.TASK, builder ->
+      builder.addCriterion("crafted_book", hasItem(Items.ACACIA_DOOR)));
     Advancement partBuilder = builder(TinkerTables.partBuilder, resource("tools/part_builder"), materialsAndYou, FrameType.TASK, builder ->
       builder.addCriterion("crafted_block", hasItem(TinkerTables.partBuilder)));
     builder(TinkerToolParts.pickHead.get().withMaterialForDisplay(MaterialIds.wood), resource("tools/make_part"), partBuilder, FrameType.TASK, builder ->
@@ -222,8 +222,8 @@ public class AdvancementsProvider extends GenericDataProvider {
     );
 
     // smeltery path
-    Advancement punySmelting = builder(TinkerCommons.punySmelting, resource("smeltery/puny_smelting"), materialsAndYou, FrameType.TASK, builder ->
-      builder.addCriterion("crafted_book", hasItem(TinkerCommons.punySmelting)));
+    Advancement punySmelting = builder(Items.ACACIA_DOOR, resource("smeltery/puny_smelting"), materialsAndYou, FrameType.TASK, builder ->
+      builder.addCriterion("crafted_book", hasItem(Items.ACACIA_DOOR)));
     Advancement melter = builder(TinkerSmeltery.searedMelter, resource("smeltery/melter"), punySmelting, FrameType.TASK, builder -> {
       Consumer<Block> with = block -> builder.addCriterion(Loadables.BLOCK.getKey(block).getPath(), ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block));
       with.accept(TinkerSmeltery.searedMelter.get());
@@ -267,8 +267,8 @@ public class AdvancementsProvider extends GenericDataProvider {
       with.accept(TinkerSmeltery.bootsPlatingCast);
       with.accept(TinkerSmeltery.mailleCast);
     });
-    Advancement mightySmelting = builder(TinkerCommons.mightySmelting, resource("smeltery/mighty_smelting"), melter, FrameType.TASK, builder ->
-      builder.addCriterion("crafted_book", hasItem(TinkerCommons.mightySmelting)));
+    Advancement mightySmelting = builder(Items.ACACIA_DOOR, resource("smeltery/mighty_smelting"), melter, FrameType.TASK, builder ->
+      builder.addCriterion("crafted_book", hasItem(Items.ACACIA_DOOR)));
     Advancement smeltery = builder(TinkerSmeltery.smelteryController, resource("smeltery/structure"), mightySmelting, FrameType.TASK, builder ->
       builder.addCriterion("open_smeltery", BlockContainerOpenedTrigger.Instance.container(TinkerSmeltery.smeltery.get())));
     Advancement anvil = builder(TinkerTables.tinkersAnvil, resource("smeltery/tinkers_anvil"), smeltery, FrameType.GOAL, builder -> {
@@ -372,10 +372,10 @@ public class AdvancementsProvider extends GenericDataProvider {
     });
 
     // foundry path
-    Advancement fantasticFoundry = builder(TinkerCommons.fantasticFoundry, resource("foundry/fantastic_foundry"), materialsAndYou, FrameType.TASK, builder ->
-      builder.addCriterion("crafted_book", hasItem(TinkerCommons.fantasticFoundry)));
-    builder(TinkerCommons.encyclopedia, resource("foundry/encyclopedia"), fantasticFoundry, FrameType.GOAL, builder ->
-      builder.addCriterion("crafted_book", hasItem(TinkerCommons.encyclopedia)));
+    Advancement fantasticFoundry = builder(Items.ACACIA_DOOR, resource("foundry/fantastic_foundry"), materialsAndYou, FrameType.TASK, builder ->
+      builder.addCriterion("crafted_book", hasItem(Items.ACACIA_DOOR)));
+    builder(Items.ACACIA_DOOR, resource("foundry/encyclopedia"), fantasticFoundry, FrameType.GOAL, builder ->
+      builder.addCriterion("crafted_book", hasItem(Items.ACACIA_DOOR)));
     Advancement alloyer = builder(TinkerSmeltery.scorchedAlloyer, resource("foundry/alloyer"), fantasticFoundry, FrameType.TASK, builder -> {
       Consumer<Block> with = block -> builder.addCriterion(Loadables.BLOCK.getKey(block).getPath(), ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block));
       with.accept(TinkerSmeltery.scorchedAlloyer.get());
@@ -418,8 +418,8 @@ public class AdvancementsProvider extends GenericDataProvider {
     });
 
     // exploration path
-    Advancement tinkersGadgetry = builder(TinkerCommons.tinkersGadgetry, resource("world/tinkers_gadgetry"), materialsAndYou, FrameType.TASK, builder ->
-      builder.addCriterion("crafted_book", hasItem(TinkerCommons.tinkersGadgetry)));
+    Advancement tinkersGadgetry = builder(Items.ACACIA_DOOR, resource("world/tinkers_gadgetry"), materialsAndYou, FrameType.TASK, builder ->
+      builder.addCriterion("crafted_book", hasItem(Items.ACACIA_DOOR)));
     builder(TinkerWorld.slimeSapling.get(FoliageType.EARTH), resource("world/earth_island"), tinkersGadgetry, FrameType.GOAL, builder ->
       builder.addCriterion("found_island", PlayerTrigger.TriggerInstance.located(LocationPredicate.inStructure(Objects.requireNonNull(TinkerStructures.earthSlimeIsland)))));
     Advancement skyslimeIsland = builder(TinkerWorld.slimeSapling.get(FoliageType.SKY), resource("world/sky_island"), tinkersGadgetry, FrameType.GOAL, builder ->

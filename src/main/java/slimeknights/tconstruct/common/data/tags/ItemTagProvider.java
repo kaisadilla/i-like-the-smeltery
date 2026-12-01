@@ -144,13 +144,6 @@ public class ItemTagProvider extends ItemTagsProvider {
 
   @SuppressWarnings("unchecked")
   private void addCommon() {
-    this.tag(TinkerTags.Items.TINKERS_GUIDES)
-        .add(TinkerCommons.materialsAndYou.get(), TinkerCommons.tinkersGadgetry.get(),
-             TinkerCommons.punySmelting.get(), TinkerCommons.mightySmelting.get(),
-             TinkerCommons.fantasticFoundry.get(), TinkerCommons.encyclopedia.get());
-    this.tag(ItemTags.LECTERN_BOOKS).addTag(TinkerTags.Items.TINKERS_GUIDES);
-    this.tag(ItemTags.BOOKSHELF_BOOKS).addTag(TinkerTags.Items.TINKERS_GUIDES);
-    this.tag(TinkerTags.Items.GUIDEBOOKS).addTag(TinkerTags.Items.TINKERS_GUIDES);
     this.tag(TinkerTags.Items.BOOKS).addTag(TinkerTags.Items.GUIDEBOOKS);
 
     TagAppender<Item> slimeballs = this.tag(Tags.Items.SLIMEBALLS);

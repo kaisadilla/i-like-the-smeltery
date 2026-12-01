@@ -336,7 +336,6 @@ public class TinkerTags {
     public static final TagKey<Item> WEIRD_WITHER_BONES_TAG = common("bones/wither");
     public static final TagKey<Item> BOOKS = common("books");
     public static final TagKey<Item> GUIDEBOOKS = common("books/guide");
-    public static final TagKey<Item> TINKERS_GUIDES = local("guides");
 
     /** Any items in this tag will show the erroring block in smelteries and foundries when held or worn */
     public static final TagKey<Item> GENERAL_STRUCTURE_DEBUG = local("structure_debug/general");

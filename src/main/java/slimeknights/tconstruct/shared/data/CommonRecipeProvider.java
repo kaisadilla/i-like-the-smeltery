@@ -116,38 +116,6 @@ public class CommonRecipeProvider extends BaseRecipeProvider implements ICommonR
                             .save(consumer, location("common/copper_platform_waxing_" + age.toString().toLowerCase(Locale.ROOT)));
     });
 
-
-
-    // book
-    ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TinkerCommons.materialsAndYou)
-                          .requires(Items.BOOK)
-                          .requires(TinkerTables.pattern)
-                          .unlockedBy("has_item", has(TinkerTables.pattern))
-                          .save(consumer, prefix(TinkerCommons.materialsAndYou, "common/"));
-    ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TinkerCommons.tinkersGadgetry)
-                          .requires(Items.BOOK)
-                          .requires(SlimeType.SKY.getSlimeballTag())
-                          .unlockedBy("has_item", has(SlimeType.SKY.getSlimeballTag()))
-                          .save(consumer, prefix(TinkerCommons.tinkersGadgetry, "common/"));
-    ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TinkerCommons.punySmelting)
-                          .requires(Items.BOOK)
-                          .requires(TinkerSmeltery.grout)
-                          .unlockedBy("has_item", has(TinkerSmeltery.grout))
-                          .save(consumer, prefix(TinkerCommons.punySmelting, "common/"));
-    ItemCastingRecipeBuilder.tableRecipe(TinkerCommons.mightySmelting)
-                            .setFluidAndTime(TinkerFluids.searedStone, FluidValues.BRICK)
-                            .setCast(Items.BOOK, true)
-                            .save(consumer, prefix(TinkerCommons.mightySmelting, "common/"));
-    ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TinkerCommons.fantasticFoundry)
-                          .requires(Items.BOOK)
-                          .requires(TinkerSmeltery.netherGrout)
-                          .unlockedBy("has_item", has(TinkerSmeltery.netherGrout))
-                          .save(consumer, prefix(TinkerCommons.fantasticFoundry, "common/"));
-    ItemCastingRecipeBuilder.tableRecipe(TinkerCommons.encyclopedia)
-                            .setFluidAndTime(TinkerFluids.moltenGold, FluidValues.INGOT)
-                            .setCast(Items.BOOK, true)
-                            .save(consumer, prefix(TinkerCommons.encyclopedia, "common/"));
-
     // glass
     folder = "common/glass/";
     ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, TinkerCommons.clearGlassPane, 16)
